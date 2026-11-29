@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1e3a5f">
+  <title>Log in · Campus Guide</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="login.css" rel="stylesheet">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <header class="public-topbar">
+    <a class="brand" href="index.html">Campus Guide</a>
+    <div class="lang-links" role="group" aria-label="Language">
+      <input type="radio" class="btn-check" name="lang" id="top-fr" value="fr" checked>
+      <label for="top-fr" lang="fr">Français</label>
+      <span aria-hidden="true">|</span>
+      <input type="radio" class="btn-check" name="lang" id="top-en" value="en">
+      <label for="top-en">English</label>
+    </div>
+  </header>
+  <header class="topbar mobile-only-bar">
+    <a class="icon-btn icon-start" href="index.html" aria-label="Back to welcome page"><svg viewBox="0 0 24 24" fill="none" stroke="#1e3a5f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <p class="topbar-title" aria-hidden="true">Login</p>
+  </header>
+  <main class="public-main w-login">
+    <h1 class="page-title">Log in</h1>
+    <form action="home.html" method="get">
+      <div>
+        <label class="visually-hidden" for="email">Email</label>
+        <input class="form-control cg-input" type="email" id="email" placeholder="Email" autocomplete="email" required>
+        <p class="field-error">Enter a valid email address.</p>
+      </div>
+      <div class="mt-cg">
+        <label class="visually-hidden" for="password">Password</label>
+        <input class="form-control cg-input" type="password" id="password" placeholder="Password" autocomplete="current-password" required>
+        <p class="field-error">Enter your password.</p>
+      </div>
+      <button class="btn btn-cg mt-cg" type="submit">Log in</button>
+      <a class="btn btn-cg-outline mt-cg" href="register.html">Create account</a>
+    </form>
+  </main>
+</body>
+</html>

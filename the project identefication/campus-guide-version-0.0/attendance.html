@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1e3a5f">
+  <title>Attendance · Campus Guide</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="attendance.css" rel="stylesheet">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <nav class="sidebar" id="sidebar" popover aria-label="Main menu">
+    <div class="sidebar-header">
+      <p class="brand">Campus Guide</p>
+      <button type="button" class="btn-close d-lg-none" popovertarget="sidebar" popovertargetaction="hide" aria-label="Close menu" autofocus></button>
+    </div>
+    <div class="sidebar-body">
+      <ul class="nav-list">
+          <li><a href="home.html"><span>Home</span></a></li>
+          <li><a href="schedule.html"><span>Schedule</span></a></li>
+          <li><a href="map.html"><span>Map</span></a></li>
+          <li><a href="resources.html"><span>Resources</span></a></li>
+          <li><a href="attendance.html" aria-current="page"><span>Attendance</span></a></li>
+          <li><a href="points.html"><span>Points</span></a></li>
+          <li><a href="notifications.html"><span>Notifications</span> <span class="nav-count">3<span class="visually-hidden"> unread</span></span></a></li>
+          <li><a href="profile.html"><span>Profile</span></a></li>
+          <li><a href="settings.html"><span>Settings</span></a></li>
+          <li><a href="mark-absence.html"><span>Mark absence (teachers<span class="d-lg-none"> only</span>)</span></a></li>
+          <li><a href="index.html"><span>Log out</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="app-main">
+    <header class="topbar">
+      <button class="icon-btn icon-start d-lg-none" type="button" popovertarget="sidebar" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <h1>Attendance</h1>
+      <a class="icon-btn icon-end" href="notifications.html" aria-label="Notifications, 3 unread"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 1.5 6.5 2.5 7.5h-17C4.5 15.5 6 14 6 9Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><span class="bell-badge" aria-hidden="true">3</span></a>
+    </header>
+    <main class="app-content page-width">
+      <section class="cg-card"><h2>Personal log, not an official record</h2></section>
+      <ul class="row-list mt-2">
+        <li class="row-item"><span>25/11 · Informatique</span><span class="row-value">Present</span></li>
+        <li class="row-item"><span>24/11 · Traitement de Signal</span><span class="row-value">Absent</span></li>
+        <li class="row-item"><span>23/11 · Capteurs et Instr.</span><span class="row-value">Present</span></li>
+      </ul>
+      <div class="mt-cg"><button class="btn btn-cg" type="button" popovertarget="add-sheet">+ Add</button></div>
+    </main>
+  </div>
+  <div class="sheet" id="add-sheet" popover role="dialog" aria-labelledby="add-sheet-title">
+    <div class="sheet-header">
+      <h2 id="add-sheet-title">Add attendance</h2>
+      <button type="button" class="btn-close" popovertarget="add-sheet" popovertargetaction="hide" aria-label="Close" autofocus></button>
+    </div>
+    <div class="sheet-body">
+      <form action="attendance.html" method="get" class="stack">
+        <div><label class="form-label" for="att-date">Date</label><input class="form-control cg-input" type="date" id="att-date" required><p class="field-error">Choose a date.</p></div>
+        <div><label class="form-label" for="att-subject">Subject (from timetable)</label>
+          <select class="form-select cg-input" id="att-subject" required><option>Informatique</option><option>Traitement de Signal</option><option>Capteurs et Instr.</option></select></div>
+        <fieldset class="segmented">
+  <legend class="visually-hidden">Status</legend>
+  <input type="radio" class="btn-check" name="att-status" id="att-present" value="Present" autocomplete="off" checked>
+  <label class="seg" for="att-present">Present</label>
+  <input type="radio" class="btn-check" name="att-status" id="att-absent" value="Absent" autocomplete="off">
+  <label class="seg" for="att-absent">Absent</label>
+</fieldset>
+        <button class="btn btn-cg" type="submit">Save</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1e3a5f">
+  <title>Schedule · Campus Guide</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="schedule.css" rel="stylesheet">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <nav class="sidebar" id="sidebar" popover aria-label="Main menu">
+    <div class="sidebar-header">
+      <p class="brand">Campus Guide</p>
+      <button type="button" class="btn-close d-lg-none" popovertarget="sidebar" popovertargetaction="hide" aria-label="Close menu" autofocus></button>
+    </div>
+    <div class="sidebar-body">
+      <ul class="nav-list">
+          <li><a href="home.html"><span>Home</span></a></li>
+          <li><a href="schedule.html" aria-current="page"><span>Schedule</span></a></li>
+          <li><a href="map.html"><span>Map</span></a></li>
+          <li><a href="resources.html"><span>Resources</span></a></li>
+          <li><a href="attendance.html"><span>Attendance</span></a></li>
+          <li><a href="points.html"><span>Points</span></a></li>
+          <li><a href="notifications.html"><span>Notifications</span> <span class="nav-count">3<span class="visually-hidden"> unread</span></span></a></li>
+          <li><a href="profile.html"><span>Profile</span></a></li>
+          <li><a href="settings.html"><span>Settings</span></a></li>
+          <li><a href="mark-absence.html"><span>Mark absence (teachers<span class="d-lg-none"> only</span>)</span></a></li>
+          <li><a href="index.html"><span>Log out</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="app-main">
+    <header class="topbar">
+      <button class="icon-btn icon-start d-lg-none" type="button" popovertarget="sidebar" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <h1>Schedule</h1>
+      <a class="icon-btn icon-end" href="notifications.html" aria-label="Notifications, 3 unread"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 1.5 6.5 2.5 7.5h-17C4.5 15.5 6 14 6 9Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><span class="bell-badge" aria-hidden="true">3</span></a>
+    </header>
+    <main class="app-content page-width">
+      <div class="schedule">
+        <span class="anchor" id="next"></span>
+        <div class="stack">
+        <fieldset class="segmented">
+  <legend class="visually-hidden">Week</legend>
+  <input type="radio" class="btn-check" name="week" id="week-a" value="A" autocomplete="off" checked>
+  <label class="seg" for="week-a">Semaine A</label>
+  <input type="radio" class="btn-check" name="week" id="week-b" value="B" autocomplete="off">
+  <label class="seg" for="week-b">Semaine B</label>
+</fieldset>
+        <p class="muted mb-0">[Class name]</p>
+        <div class="week-panel week-a stack">
+          <table class="timetable">
+            <caption class="visually-hidden">Timetable, week A</caption>
+            <thead><tr><th class="day-col" scope="col"><span class="visually-hidden">Day</span></th><th scope="col">Séance 1</th><th scope="col">Séance 2</th><th scope="col">Séance 3</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><abbr title="Lundi" class="text-decoration-none">Lu</abbr></th>
+                <td><input type="radio" class="btn-check" name="session-a" id="s-a-0-0" autocomplete="off"><label class="slot slot-busy" for="s-a-0-0"><span class="visually-hidden">Lundi, séance 1</span></label></td>
+                <td><span class="slot slot-empty"><span class="visually-hidden">Free</span></span></td>
+                <td><span class="slot slot-empty"><span class="visually-hidden">Free</span></span></td>
+              </tr>
+              <tr><th scope="row"><abbr title="Mardi" class="text-decoration-none">Ma</abbr></th>
+                <td><input type="radio" class="btn-check" name="session-a" id="s-a-1-0" autocomplete="off"><label class="slot slot-busy" for="s-a-1-0"><span class="visually-hidden">Mardi, séance 1</span></label></td>
+                <td><span class="slot slot-empty"><span class="visually-hidden">Free</span></span></td>
+                <td><input type="radio" class="btn-check" name="session-a" id="s-a-1-2" autocomplete="off"><label class="slot slot-busy" for="s-a-1-2"><span class="visually-hidden">Mardi, séance 3</span></label></td>
+              </tr>
+              <tr><th scope="row"><abbr title="Mercredi" class="text-decoration-none">Me</abbr></th>
+                <td><span class="slot slot-empty"><span class="visually-hidden">Free</span></span></td>
+                <td><span class="slot slot-empty"><span class="visually-hidden">Free</span></span></td>
+                <td><input type="radio" class="btn-check" name="session-a" id="s-a-2-2" autocomplete="off"><label class="slot slot-busy" for="s-a-2-2"><span class="visually-hidden">Mercredi, séance 3</span></label></td>
+              </tr>
+              <tr><th scope="row"><abbr title="Jeudi" class="text-decoration-none">Je</abbr></th>
+                <td><input type="radio" class="btn-check" name="session-a" id="s-a-3-0" autocomplete="off"><label class="slot slot-busy" for="s-a-3-0"><span class="visually-hidden">Jeudi, séance 1</span></label></td>
+                <td><input type="radio" class="btn-check" name="session-a" id="s-a-3-1" autocomplete="off"><label class="slot slot-busy" for="s-a-3-1"><span class="visually-hidden">Jeudi, séance 2</span></label></td>
+                <td><span class="slot slot-empty"><span class="visually-hidden">Free</span></span></td>
+              </tr>
+              <tr><th scope="row"><abbr title="Vendredi" class="text-decoration-none">Ve</abbr></th>
+                <td><input type="radio" class="btn-check" name="session-a" id="s-a-4-0" autocomplete="off"><label class="slot slot-busy" for="s-a-4-0"><span class="visually-hidden">Vendredi, séance 1</span></label></td>
+                <td><input type="radio" class="btn-check" name="session-a" id="s-a-4-1" autocomplete="off"><label class="slot slot-busy" for="s-a-4-1"><span class="visually-hidden">Vendredi, séance 2</span></label></td>
+                <td><span class="slot slot-empty"><span class="visually-hidden">Free</span></span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div>
+            <section class="cg-card session-detail d-a-0-0">
+              <h2>[Subject]</h2>
+              <p>[Type] · Lundi [date] · Séance 1 · <a href="map.html#building-3">[Room]</a> · [Building] · [Teacher] · Semaine A · Source: FSM EduPage</p>
+            </section>
+            <section class="cg-card session-detail d-a-1-0">
+              <h2>[Subject]</h2>
+              <p>[Type] · Mardi [date] · Séance 1 · <a href="map.html#building-3">[Room]</a> · [Building] · [Teacher] · Semaine A · Source: FSM EduPage</p>
+            </section>
+            <section class="cg-card session-detail d-a-1-2">
+              <h2>[Subject]</h2>
+              <p>[Type] · Mardi [date] · Séance 3 · <a href="map.html#building-3">[Room]</a> · [Building] · [Teacher] · Semaine A · Source: FSM EduPage</p>
+            </section>
+            <section class="cg-card session-detail d-a-2-2">
+              <h2>[Subject]</h2>
+              <p>[Type] · Mercredi [date] · Séance 3 · <a href="map.html#building-3">[Room]</a> · [Building] · [Teacher] · Semaine A · Source: FSM EduPage</p>
+            </section>
+            <section class="cg-card session-detail d-a-3-0">
+              <h2>[Subject]</h2>
+              <p>[Type] · Jeudi [date] · Séance 1 · <a href="map.html#building-3">[Room]</a> · [Building] · [Teacher] · Semaine A · Source: FSM EduPage</p>
+            </section>
+            <section class="cg-card session-detail d-a-3-1">
+              <h2>[Subject]</h2>
+              <p>[Type] · Jeudi [date] · Séance 2 · <a href="map.html#building-3">[Room]</a> · [Building] · [Teacher] · Semaine A · Source: FSM EduPage</p>
+            </section>
+            <section class="cg-card session-detail d-a-4-0">
+              <h2>[Subject]</h2>
+              <p>[Type] · Vendredi [date] · Séance 1 · <a href="map.html#building-3">[Room]</a> · [Building] · [Teacher] · Semaine A · Source: FSM EduPage</p>
+            </section>
+            <section class="cg-card session-detail d-a-4-1">
+              <h2>[Subject]</h2>
+              <p>[Type] · Vendredi [date] · Séance 2 · <a href="map.html#building-3">[Room]</a> · [Building] · [Teacher] · Semaine A · Source: FSM EduPage</p>
+            </section>
+            <section class="cg-card session-hint">
+              <h2>Session details</h2>
+              <p>Tap a session to see its subject, type, date, room, teacher and week. Source: FSM EduPage</p>
+            </section>
+          </div>
+        </div>
+        <div class="week-panel week-b stack">
+          <table class="timetable">
+            <caption class="visually-hidden">Timetable, week B</caption>
+            <thead><tr><th class="day-col" scope="col"><span class="visually-hidden">Day</span></th><th scope="col">Séance 1</th><th scope="col">Séance 2</th><th scope="col">Séance 3</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><abbr title="Lundi" class="text-decoration-none">Lu</abbr></th>
+                <td><input type="radio" class="btn-check" name="session-b" id="s-b-0-0" autocomplete="off"><label class="slot slot-busy" for="s-b-0-0"><span class="visually-hidden">Lundi, séance 1</span></label></td>
+                <td><input type="radio" class="btn-check" name="session-b" id="s-b-0-1" autocomplete="off"><label class="slot slot-busy" for="s-b-0-1"><span class="visually-hidden">Lundi, séance 2</span></label></td>
+                <td><span class="slot slot-empty"><span class="visually-hidden">Free</span></span></td>
+              </tr>
+              <tr><th scope="row"><abbr title="Mardi" class="text-decoration-none">Ma</abbr></th>
+                <td><span class="slot slot-empty"><span class="visually-hidden">Free</span></span></td>
+                <td><span class="slot slot-empty"><span class="visually-hidden">Free</span></span></td>
+                <td><input type="radio" class="btn-check" name="session-b" id="s-b-1-2" autocomplete="off"><label class="slot slot-busy" for="s-b-1-2"><span class="visually-hidden">Mardi, séance 3</span></label></td>
+              </tr>
+              <tr><th scope="row"><abbr title="Mercredi" class="text-decoration-none">Me</abbr></th>
+                <td><input type="radio" class="btn-check" name="session-b" id="s-b-2-0" autocomplete="off"><label class="slot slot-busy" for="s-b-2-0"><span class="visually-hidden">Mercredi, séance 1</span></label></td>
+                <td><span class="slot slot-empty"><span class="visually-hidden">Free</span></span></td>
+                <td><input type="radio" class="btn-check" name="session-b" id="s-b-2-2" autocomplete="off"><label class="slot slot-busy" for="s-b-2-2"><span class="visually-hidden">Mercredi, séance 3</span></label></td>
+              </tr>
+              <tr><th scope="row"><abbr title="Jeudi" class="text-decoration-none">Je</abbr></th>
+                <td><span class="slot slot-empty"><span class="visually-hidden">Free</span></span></td>
+                <td><input type="radio" class="btn-check" name="session-b" id="s-b-3-1" autocomplete="off"><label class="slot slot-busy" for="s-b-3-1"><span class="visually-hidden">Jeudi, séance 2</span></label></td>
+                <td><span class="slot slot-empty"><span class="visually-hidden">Free</span></span></td>
+              </tr>
+              <tr><th scope="row"><abbr title="Vendredi" class="text-decoration-none">Ve</abbr></th>
+                <td><input type="radio" class="btn-check" name="session-b" id="s-b-4-0" autocomplete="off"><label class="slot slot-busy" for="s-b-4-0"><span class="visually-hidden">Vendredi, séance 1</span></label></td>
+                <td><span class="slot slot-empty"><span class="visually-hidden">Free</span></span></td>
+                <td><span class="slot slot-empty"><span class="visually-hidden">Free</span></span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div>
+            <section class="cg-card session-detail d-b-0-0">
+              <h2>[Subject]</h2>
+              <p>[Type] · Lundi [date] · Séance 1 · <a href="map.html#building-3">[Room]</a> · [Building] · [Teacher] · Semaine B · Source: FSM EduPage</p>
+            </section>
+            <section class="cg-card session-detail d-b-0-1">
+              <h2>[Subject]</h2>
+              <p>[Type] · Lundi [date] · Séance 2 · <a href="map.html#building-3">[Room]</a> · [Building] · [Teacher] · Semaine B · Source: FSM EduPage</p>
+            </section>
+            <section class="cg-card session-detail d-b-1-2">
+              <h2>[Subject]</h2>
+              <p>[Type] · Mardi [date] · Séance 3 · <a href="map.html#building-3">[Room]</a> · [Building] · [Teacher] · Semaine B · Source: FSM EduPage</p>
+            </section>
+            <section class="cg-card session-detail d-b-2-0">
+              <h2>[Subject]</h2>
+              <p>[Type] · Mercredi [date] · Séance 1 · <a href="map.html#building-3">[Room]</a> · [Building] · [Teacher] · Semaine B · Source: FSM EduPage</p>
+            </section>
+            <section class="cg-card session-detail d-b-2-2">
+              <h2>[Subject]</h2>
+              <p>[Type] · Mercredi [date] · Séance 3 · <a href="map.html#building-3">[Room]</a> · [Building] · [Teacher] · Semaine B · Source: FSM EduPage</p>
+            </section>
+            <section class="cg-card session-detail d-b-3-1">
+              <h2>[Subject]</h2>
+              <p>[Type] · Jeudi [date] · Séance 2 · <a href="map.html#building-3">[Room]</a> · [Building] · [Teacher] · Semaine B · Source: FSM EduPage</p>
+            </section>
+            <section class="cg-card session-detail d-b-4-0">
+              <h2>[Subject]</h2>
+              <p>[Type] · Vendredi [date] · Séance 1 · <a href="map.html#building-3">[Room]</a> · [Building] · [Teacher] · Semaine B · Source: FSM EduPage</p>
+            </section>
+            <section class="cg-card session-hint">
+              <h2>Session details</h2>
+              <p>Tap a session to see its subject, type, date, room, teacher and week. Source: FSM EduPage</p>
+            </section>
+          </div>
+        </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

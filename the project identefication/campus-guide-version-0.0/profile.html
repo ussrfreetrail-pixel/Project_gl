@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1e3a5f">
+  <title>Profile · Campus Guide</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="profile.css" rel="stylesheet">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <nav class="sidebar" id="sidebar" popover aria-label="Main menu">
+    <div class="sidebar-header">
+      <p class="brand">Campus Guide</p>
+      <button type="button" class="btn-close d-lg-none" popovertarget="sidebar" popovertargetaction="hide" aria-label="Close menu" autofocus></button>
+    </div>
+    <div class="sidebar-body">
+      <ul class="nav-list">
+          <li><a href="home.html"><span>Home</span></a></li>
+          <li><a href="schedule.html"><span>Schedule</span></a></li>
+          <li><a href="map.html"><span>Map</span></a></li>
+          <li><a href="resources.html"><span>Resources</span></a></li>
+          <li><a href="attendance.html"><span>Attendance</span></a></li>
+          <li><a href="points.html"><span>Points</span></a></li>
+          <li><a href="notifications.html"><span>Notifications</span> <span class="nav-count">3<span class="visually-hidden"> unread</span></span></a></li>
+          <li><a href="profile.html" aria-current="page"><span>Profile</span></a></li>
+          <li><a href="settings.html"><span>Settings</span></a></li>
+          <li><a href="mark-absence.html"><span>Mark absence (teachers<span class="d-lg-none"> only</span>)</span></a></li>
+          <li><a href="index.html"><span>Log out</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="app-main">
+    <header class="topbar">
+      <button class="icon-btn icon-start d-lg-none" type="button" popovertarget="sidebar" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <h1>Profile</h1>
+      <a class="icon-btn icon-end" href="notifications.html" aria-label="Notifications, 3 unread"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 1.5 6.5 2.5 7.5h-17C4.5 15.5 6 14 6 9Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><span class="bell-badge" aria-hidden="true">3</span></a>
+    </header>
+    <main class="app-content page-width">
+      <section class="cg-card">
+        <h2>[Name]</h2>
+        <p>email · phone · class, TD, TP</p>
+      </section>
+      <ul class="row-list mt-2">
+        <li><a class="row-item" href="edit-profile.html"><span>Edit profile</span><span class="row-value" aria-hidden="true">&gt;</span></a></li>
+        <li><a class="row-item" href="settings.html"><span>Settings</span><span class="row-value" aria-hidden="true">&gt;</span></a></li>
+        <li><a class="row-item" href="points.html"><span>Points</span><span class="row-value" aria-hidden="true">&gt;</span></a></li>
+      </ul>
+      <a class="btn btn-cg-outline mt-cg" href="index.html">Log out</a>
+    </main>
+  </div>
+</body>
+</html>

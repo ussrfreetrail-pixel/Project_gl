@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1e3a5f">
+  <title>Resources · Campus Guide</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="resources.css" rel="stylesheet">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <nav class="sidebar" id="sidebar" popover aria-label="Main menu">
+    <div class="sidebar-header">
+      <p class="brand">Campus Guide</p>
+      <button type="button" class="btn-close d-lg-none" popovertarget="sidebar" popovertargetaction="hide" aria-label="Close menu" autofocus></button>
+    </div>
+    <div class="sidebar-body">
+      <ul class="nav-list">
+          <li><a href="home.html"><span>Home</span></a></li>
+          <li><a href="schedule.html"><span>Schedule</span></a></li>
+          <li><a href="map.html"><span>Map</span></a></li>
+          <li><a href="resources.html" aria-current="page"><span>Resources</span></a></li>
+          <li><a href="attendance.html"><span>Attendance</span></a></li>
+          <li><a href="points.html"><span>Points</span></a></li>
+          <li><a href="notifications.html"><span>Notifications</span> <span class="nav-count">3<span class="visually-hidden"> unread</span></span></a></li>
+          <li><a href="profile.html"><span>Profile</span></a></li>
+          <li><a href="settings.html"><span>Settings</span></a></li>
+          <li><a href="mark-absence.html"><span>Mark absence (teachers<span class="d-lg-none"> only</span>)</span></a></li>
+          <li><a href="index.html"><span>Log out</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="app-main">
+    <header class="topbar">
+      <button class="icon-btn icon-start d-lg-none" type="button" popovertarget="sidebar" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <h1>Resources</h1>
+      <a class="icon-btn icon-end" href="notifications.html" aria-label="Notifications, 3 unread"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 1.5 6.5 2.5 7.5h-17C4.5 15.5 6 14 6 9Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><span class="bell-badge" aria-hidden="true">3</span></a>
+    </header>
+    <main class="app-content page-width">
+      <div class="resources stack">
+        <fieldset class="segmented">
+  <legend class="visually-hidden">Show resources from</legend>
+  <input type="radio" class="btn-check" name="scope" id="scope-group" value="group" autocomplete="off" checked>
+  <label class="seg" for="scope-group">My group</label>
+  <input type="radio" class="btn-check" name="scope" id="scope-class" value="class" autocomplete="off">
+  <label class="seg" for="scope-class">My class</label>
+  <input type="radio" class="btn-check" name="scope" id="scope-everyone" value="everyone" autocomplete="off">
+  <label class="seg" for="scope-everyone">Everyone</label>
+</fieldset>
+        <fieldset class="segmented">
+  <legend class="visually-hidden">Sort by</legend>
+  <input type="radio" class="btn-check" name="sort" id="sort-top" value="top" autocomplete="off" checked>
+  <label class="seg" for="sort-top">Top</label>
+  <input type="radio" class="btn-check" name="sort" id="sort-new" value="new" autocomplete="off">
+  <label class="seg" for="sort-new">New</label>
+</fieldset>
+        <div class="resource-list">
+          <article class="cg-card " data-visibility="class">
+            <div class="resource-title">
+              <span class="votes" role="radiogroup" aria-label="Your vote">
+                <input type="radio" class="btn-check v-none" name="vote-1" id="v1-none" aria-label="No vote" checked>
+                <input type="radio" class="btn-check v-up" name="vote-1" id="v1-up" aria-label="Vote up">
+                <input type="radio" class="btn-check v-down" name="vote-1" id="v1-down" aria-label="Vote down">
+                <label class="vote up-set" for="v1-up">&#9650;&#xFE0E;</label><label class="vote up-undo" for="v1-none">&#9650;&#xFE0E;</label>
+                <span class="score"><span class="score-base">24</span><span class="score-up">25</span><span class="score-down">23</span></span>
+                <label class="vote down-set" for="v1-down">&#9660;&#xFE0E;</label><label class="vote down-undo" for="v1-none">&#9660;&#xFE0E;</label>
+              </span>
+              <h2>Cours Réseaux (UVT)</h2>
+            </div>
+            <div class="meta">
+              <span>Code: AB12CD3</span>
+              <button type="button" class="link-btn" popovertarget="copy-1"><span>Copy</span></button>
+              <span>My class</span>
+              <span>[name]</span>
+              <label class="link-btn report"><input type="checkbox" class="btn-check" autocomplete="off"><span class="todo">Report</span><span class="done">Reported</span></label>
+            </div>
+          </article>
+          <article class="cg-card newest" data-visibility="everyone">
+            <div class="resource-title">
+              <span class="votes" role="radiogroup" aria-label="Your vote">
+                <input type="radio" class="btn-check v-none" name="vote-2" id="v2-none" aria-label="No vote" checked>
+                <input type="radio" class="btn-check v-up" name="vote-2" id="v2-up" aria-label="Vote up">
+                <input type="radio" class="btn-check v-down" name="vote-2" id="v2-down" aria-label="Vote down">
+                <label class="vote up-set" for="v2-up">&#9650;&#xFE0E;</label><label class="vote up-undo" for="v2-none">&#9650;&#xFE0E;</label>
+                <span class="score"><span class="score-base">11</span><span class="score-up">12</span><span class="score-down">10</span></span>
+                <label class="vote down-set" for="v2-down">&#9660;&#xFE0E;</label><label class="vote down-undo" for="v2-none">&#9660;&#xFE0E;</label>
+              </span>
+              <h2>Drive TD Algorithmique</h2>
+            </div>
+            <div class="meta">
+              <span>Link</span>
+              <button type="button" class="link-btn" popovertarget="copy-2"><span>Copy</span></button>
+              <span>Everyone</span>
+              <span>[name]</span>
+              <label class="link-btn report"><input type="checkbox" class="btn-check" autocomplete="off"><span class="todo">Report</span><span class="done">Reported</span></label>
+            </div>
+          </article>
+        </div>
+        <button class="btn btn-cg" type="button" popovertarget="add-sheet">+ Add</button>
+      </div>
+    </main>
+  </div>
+  <div class="sheet" id="add-sheet" popover role="dialog" aria-labelledby="add-sheet-title">
+    <div class="sheet-header">
+      <h2 id="add-sheet-title">Add resource</h2>
+      <button type="button" class="btn-close" popovertarget="add-sheet" popovertargetaction="hide" aria-label="Close" autofocus></button>
+    </div>
+    <div class="sheet-body">
+      <form action="resources.html" method="get" class="stack">
+        <div><label class="form-label" for="res-title">Title</label><input class="form-control cg-input" id="res-title" maxlength="100" pattern=".*\S.*" required><p class="field-error">Enter a title.</p></div>
+        <div><label class="form-label" for="res-value">Code or link</label><input class="form-control cg-input" id="res-value" maxlength="500" autocapitalize="off" pattern=".*\S.*" required><p class="field-error">Enter a code or a link.</p></div>
+        <div><label class="form-label" for="res-note">Note</label><textarea class="form-control cg-input" id="res-note" rows="2" maxlength="300"></textarea></div>
+        <div><label class="form-label" for="res-visibility">Visibility</label>
+          <select class="form-select cg-input" id="res-visibility"><option value="group">My group</option><option value="class" selected>My class</option><option value="everyone">Everyone</option></select></div>
+        <button class="btn btn-cg" type="submit">Save</button>
+      </form>
+    </div>
+  </div>
+  <div class="sheet" id="copy-1" popover role="dialog" aria-labelledby="copy-1-title">
+    <div class="sheet-header">
+      <h2 id="copy-1-title">Copy</h2>
+      <button type="button" class="btn-close" popovertarget="copy-1" popovertargetaction="hide" aria-label="Close" autofocus></button>
+    </div>
+    <div class="sheet-body">
+      <p class="copy-value">AB12CD3</p>
+      <p class="muted mb-0">Tap the text to select it, then choose Copy.</p>
+    </div>
+  </div>
+  <div class="sheet" id="copy-2" popover role="dialog" aria-labelledby="copy-2-title">
+    <div class="sheet-header">
+      <h2 id="copy-2-title">Copy</h2>
+      <button type="button" class="btn-close" popovertarget="copy-2" popovertargetaction="hide" aria-label="Close" autofocus></button>
+    </div>
+    <div class="sheet-body">
+      <p class="copy-value">[link]</p>
+      <p class="muted mb-0">Tap the text to select it, then choose Copy.</p>
+    </div>
+  </div>
+</body>
+</html>

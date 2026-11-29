@@ -1,0 +1,109 @@
+/* Campus Guide - styles for index.html (loaded after Bootstrap) */
+:root {
+  --cg-navy: #1e3a5f;
+  --cg-navy-dark: #162c49;
+  --cg-ink: #222222;
+  --cg-muted: #55585d;
+  --cg-card: #f2f3f7;
+  --cg-border: #8f9298;
+  --cg-line: #d3d3d3;
+  --cg-side: #f6f7f9;
+  --cg-session: #b9dfc8;
+  --cg-map: #e3e6ed;
+  --cg-error: #9b1c1c;
+  --cg-sidebar-width: 264px;
+  --cg-topbar-height: 56px;
+}
+
+/* ---------- Base ---------- */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #fff;
+  color: var(--cg-ink);
+  font-family: Arial, "Liberation Sans", Helvetica, sans-serif;
+  font-size: 15px;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+}
+h1, h2, h3 { color: var(--cg-ink); font-family: inherit; font-weight: 700; text-shadow: none; }
+a { color: var(--cg-navy); }
+a:hover { color: var(--cg-navy-dark); }
+:focus-visible { outline: 3px solid #4d8fe0; outline-offset: 2px; }
+.page-title { font-size: 1.625rem; margin-bottom: .75rem; }
+.muted { color: var(--cg-muted); font-size: .8125rem; }
+.section-label { color: var(--cg-muted); font-size: .8125rem; font-weight: 400; margin: .5rem 0 0; text-transform: uppercase; }
+.stack > * + * { margin-top: .75rem; }
+.stack > p { margin-bottom: 0; }
+.mt-cg { margin-top: .75rem; }
+.row.form-columns { --bs-gutter-y: .75rem; }
+
+/* ---------- Buttons ---------- */
+.btn-cg, .btn-cg-outline {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; min-height: 48px; padding: .625rem 1rem;
+  border: 1px solid var(--cg-navy); border-radius: 10px;
+  font-size: .9375rem; font-weight: 700; text-decoration: none; text-transform: none; text-shadow: none;
+}
+.btn-cg, .btn-cg:focus-visible { background: var(--cg-navy); color: #fff; }
+.btn-cg:hover, .btn-cg:active, .btn-cg:first-child:active { background: var(--cg-navy-dark); border-color: var(--cg-navy-dark); color: #fff; }
+.btn-cg-outline, .btn-cg-outline:focus-visible { background: #fff; color: var(--cg-navy); }
+.btn-cg-outline:hover, .btn-cg-outline:active, .btn-cg-outline:first-child:active { background: var(--cg-card); border-color: var(--cg-navy); color: var(--cg-navy); }
+/* Keep Bootstrap's own button states in the Campus Guide colours */
+.btn.btn-cg { --bs-btn-disabled-bg: var(--cg-navy); --bs-btn-disabled-border-color: var(--cg-navy); --bs-btn-disabled-color: #fff; }
+.btn.btn-cg:active { background: var(--cg-navy-dark); border-color: var(--cg-navy-dark); color: #fff; }
+.btn.btn-cg-outline:active { background: var(--cg-card); border-color: var(--cg-navy); color: var(--cg-navy); }
+.btn.btn-cg:disabled { background: var(--cg-navy); border-color: var(--cg-navy); color: #fff; }
+
+/* ---------- Segmented choice ---------- */
+.segmented { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .5rem; margin-bottom: 0; padding: 0; border: 0; }
+.segmented { position: relative; }
+.segmented .seg {
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  min-height: 46px; padding: .5rem; cursor: pointer;
+  background: var(--cg-card); color: var(--cg-ink);
+  border: 1px solid var(--cg-border); border-radius: 10px;
+  font-size: .8125rem; text-decoration: none;
+}
+.segmented .seg:hover { border-color: var(--cg-navy); }
+.segmented .btn-check:checked + .seg { background: var(--cg-navy); border-color: var(--cg-navy); color: #fff; }
+.segmented .btn-check:focus-visible + .seg { outline: 3px solid #4d8fe0; outline-offset: 2px; }
+
+/* ---------- Cards ---------- */
+.cg-card {
+  display: block; width: 100%; padding: .75rem .9375rem;
+  background: var(--cg-card); color: var(--cg-ink);
+  border: 1px solid var(--cg-border); border-radius: 12px;
+  text-align: left; text-decoration: none;
+}
+.cg-card h2, .cg-card .card-heading { display: block; font-size: 1rem; font-weight: 700; margin: 0 0 .25rem; }
+.cg-card p, .cg-card .card-text-sm { display: block; margin: 0; color: #404348; font-size: .8125rem; }
+.cg-card h2:last-child { margin-bottom: .25rem; }
+a.cg-card:hover { border-color: var(--cg-navy); color: var(--cg-ink); }
+
+/* ---------- Public pages (landing, login, register, edit profile) ---------- */
+.public-topbar { display: none; border-bottom: 1px solid var(--cg-border); min-height: 61px; padding: 0 1.5rem; align-items: center; justify-content: space-between; }
+.public-topbar .brand { font-size: 1.125rem; font-weight: 700; text-decoration: none; color: var(--cg-navy); }
+.lang-links { display: flex; align-items: center; gap: .25rem; color: var(--cg-muted); font-size: .8125rem; }
+.lang-links { position: relative; }
+.lang-links label { padding: .5rem .25rem; cursor: pointer; }
+.lang-links:has(#top-fr:checked) label[for="top-fr"], .lang-links:has(#top-en:checked) label[for="top-en"] { color: var(--cg-navy); font-weight: 700; }
+.lang-links input:focus-visible + label { outline: 3px solid #4d8fe0; }
+.public-main { width: 100%; margin: 0 auto; padding: 1.125rem 1.125rem calc(2rem + env(safe-area-inset-bottom)); }
+.w-landing, .w-login, .w-form { max-width: 576px; }
+
+/* ---------- Tablet and up ---------- */
+@media (min-width: 768px) {
+  .public-topbar { display: flex; }
+  /* landing, register and edit profile use two columns */
+  .w-landing { max-width: 1048px; }
+  .w-form { max-width: 948px; }
+  .w-login { max-width: 506px; }
+  .public-main { padding: 2.125rem 1.5rem 2.5rem; }
+  .mobile-only-bar { display: none; }
+}
+
+/* The top-bar language names follow the choice made in the page */
+body:has(#top-fr:checked) .lang-links label[for="top-fr"], body:has(#top-en:checked) .lang-links label[for="top-en"] { color: var(--cg-navy); font-weight: 700; }

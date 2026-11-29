@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1e3a5f">
+  <title>Mark absence · Campus Guide</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="mark-absence.css" rel="stylesheet">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <nav class="sidebar" id="sidebar" popover aria-label="Main menu">
+    <div class="sidebar-header">
+      <p class="brand">Campus Guide</p>
+      <button type="button" class="btn-close d-lg-none" popovertarget="sidebar" popovertargetaction="hide" aria-label="Close menu" autofocus></button>
+    </div>
+    <div class="sidebar-body">
+      <ul class="nav-list">
+          <li><a href="home.html"><span>Home</span></a></li>
+          <li><a href="schedule.html"><span>Schedule</span></a></li>
+          <li><a href="map.html"><span>Map</span></a></li>
+          <li><a href="resources.html"><span>Resources</span></a></li>
+          <li><a href="attendance.html"><span>Attendance</span></a></li>
+          <li><a href="points.html"><span>Points</span></a></li>
+          <li><a href="notifications.html"><span>Notifications</span> <span class="nav-count">3<span class="visually-hidden"> unread</span></span></a></li>
+          <li><a href="profile.html"><span>Profile</span></a></li>
+          <li><a href="settings.html"><span>Settings</span></a></li>
+          <li><a href="mark-absence.html" aria-current="page"><span>Mark absence (teachers<span class="d-lg-none"> only</span>)</span></a></li>
+          <li><a href="index.html"><span>Log out</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="app-main">
+    <header class="topbar">
+      <button class="icon-btn icon-start d-lg-none" type="button" popovertarget="sidebar" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <h1>Mark absence (teacher)</h1>
+      <a class="icon-btn icon-end" href="notifications.html" aria-label="Notifications, 3 unread"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 1.5 6.5 2.5 7.5h-17C4.5 15.5 6 14 6 9Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><span class="bell-badge" aria-hidden="true">3</span></a>
+    </header>
+    <main class="app-content page-width">
+      <form id="absence-form" action="mark-absence.html" method="get">
+        <div class="form-floating date-field">
+          <input class="form-control cg-input" type="date" id="from-date" placeholder="From date" min="2026-11-29">
+          <label for="from-date">From date</label>
+        </div>
+        <div class="mt-cg"><div class="form-floating date-field">
+          <input class="form-control cg-input" type="date" id="to-date" placeholder="To date" min="2026-11-29">
+          <label for="to-date">To date</label>
+        </div></div>
+        <h2 class="section-label mt-cg">Sessions found <span style="text-transform:none">(uncheck the ones you keep)</span></h2>
+        <ul class="row-list" id="session-list">
+          <li><label class="row-item session-check"><input class="form-check-input" type="checkbox" autocomplete="off" checked><span>Mon 30/11 · Séance 1 · Subject · Class</span></label></li>
+          <li><label class="row-item session-check"><input class="form-check-input" type="checkbox" autocomplete="off" checked><span>Wed 02/12 · Séance 3 · Subject · Class</span></label></li>
+          <li><label class="row-item session-check"><input class="form-check-input" type="checkbox" autocomplete="off" checked><span>Fri 04/12 · Séance 2 · Subject · Class</span></label></li>
+        </ul>
+        <p class="form-error none-selected">Select at least one session.</p>
+        <button class="btn btn-cg confirm-on mt-cg" type="button" popovertarget="done-sheet">Confirm absence</button>
+        <button class="btn btn-cg confirm-off mt-cg" type="button" disabled>Confirm absence</button>
+        <p class="muted mt-cg">Students of these classes get one notification. You can cancel later.</p>
+      </form>
+    </main>
+  </div>
+  <div class="sheet" id="done-sheet" popover role="dialog" aria-labelledby="done-sheet-title">
+    <div class="sheet-header">
+      <h2 id="done-sheet-title">Absence recorded</h2>
+      <button type="button" class="btn-close" popovertarget="done-sheet" popovertargetaction="hide" aria-label="Close" autofocus></button>
+    </div>
+    <div class="sheet-body">
+      <p>Demo: nothing is saved and no notification is sent.</p>
+      <button type="button" class="btn btn-cg" popovertarget="done-sheet" popovertargetaction="hide">Done</button>
+      <button type="button" class="btn btn-cg-outline mt-cg" popovertarget="done-sheet" popovertargetaction="hide">Cancel absence</button>
+    </div>
+  </div>
+</body>
+</html>

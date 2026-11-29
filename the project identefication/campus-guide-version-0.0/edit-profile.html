@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1e3a5f">
+  <title>Edit profile · Campus Guide</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="edit-profile.css" rel="stylesheet">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <header class="public-topbar">
+    <a class="brand" href="index.html">Campus Guide</a>
+    <div class="lang-links" role="group" aria-label="Language">
+      <input type="radio" class="btn-check" name="lang" id="top-fr" value="fr" checked>
+      <label for="top-fr" lang="fr">Français</label>
+      <span aria-hidden="true">|</span>
+      <input type="radio" class="btn-check" name="lang" id="top-en" value="en">
+      <label for="top-en">English</label>
+    </div>
+  </header>
+  <header class="topbar mobile-only-bar">
+    <a class="icon-btn icon-start" href="profile.html" aria-label="Back to profile"><svg viewBox="0 0 24 24" fill="none" stroke="#1e3a5f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <p class="topbar-title" aria-hidden="true">Edit profile</p>
+  </header>
+  <main class="public-main w-form">
+    <h1 class="visually-hidden">Edit profile</h1>
+    <form action="profile.html" method="get">
+      <div class="row form-columns gx-md-4">
+        <div class="col-12 col-md-6 stack">
+        <div>
+          <label class="visually-hidden" for="name">Name</label>
+          <input class="form-control cg-input" type="text" id="name" placeholder="Name" autocomplete="name" pattern=".*\S.*" required>
+          <p class="field-error">Enter your name.</p>
+        </div>
+        <div>
+          <label class="visually-hidden" for="phone">Phone number</label>
+          <input class="form-control cg-input" type="tel" id="phone" placeholder="Phone number" inputmode="numeric" autocomplete="tel-national" pattern="[0-9]{8}" maxlength="8" required>
+          <p class="field-error">Enter exactly 8 digits.</p>
+        </div>
+        <div>
+          <label class="visually-hidden" for="specialty">Specialty</label>
+          <select class="form-select cg-input" id="specialty" required>
+            <option value="" selected>Specialty</option><option value="Génie logiciel">Génie logiciel</option><option value="[Other specialty]">[Other specialty]</option>
+          </select>
+          <p class="field-error">Choose your specialty.</p>
+        </div>
+        <div>
+          <label class="visually-hidden" for="td">TD group</label>
+          <select class="form-select cg-input" id="td">
+            <option value="" selected>TD group</option><option value="TD 1">TD 1</option><option value="TD 2">TD 2</option>
+          </select>
+          
+        </div>
+        <div>
+          <label class="visually-hidden" for="tp">TP group</label>
+          <select class="form-select cg-input" id="tp">
+            <option value="" selected>TP group</option><option value="TP 1">TP 1</option><option value="TP 2">TP 2</option>
+          </select>
+          
+        </div>
+        </div>
+        <div class="col-12 col-md-6 stack">
+        <div>
+          <label class="visually-hidden" for="email">Email (read only)</label>
+          <input class="form-control cg-input" type="email" id="email" placeholder="Email (read only)" readonly>
+          
+        </div>
+        <button class="btn btn-cg" type="submit">Save</button>
+        <a class="btn btn-cg-outline" href="profile.html">Cancel</a>
+        </div>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

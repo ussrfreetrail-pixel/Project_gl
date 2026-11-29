@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1e3a5f">
+  <title>Points · Campus Guide</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="points.css" rel="stylesheet">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <nav class="sidebar" id="sidebar" popover aria-label="Main menu">
+    <div class="sidebar-header">
+      <p class="brand">Campus Guide</p>
+      <button type="button" class="btn-close d-lg-none" popovertarget="sidebar" popovertargetaction="hide" aria-label="Close menu" autofocus></button>
+    </div>
+    <div class="sidebar-body">
+      <ul class="nav-list">
+          <li><a href="home.html"><span>Home</span></a></li>
+          <li><a href="schedule.html"><span>Schedule</span></a></li>
+          <li><a href="map.html"><span>Map</span></a></li>
+          <li><a href="resources.html"><span>Resources</span></a></li>
+          <li><a href="attendance.html"><span>Attendance</span></a></li>
+          <li><a href="points.html" aria-current="page"><span>Points</span></a></li>
+          <li><a href="notifications.html"><span>Notifications</span> <span class="nav-count">3<span class="visually-hidden"> unread</span></span></a></li>
+          <li><a href="profile.html"><span>Profile</span></a></li>
+          <li><a href="settings.html"><span>Settings</span></a></li>
+          <li><a href="mark-absence.html"><span>Mark absence (teachers<span class="d-lg-none"> only</span>)</span></a></li>
+          <li><a href="index.html"><span>Log out</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="app-main">
+    <header class="topbar">
+      <button class="icon-btn icon-start d-lg-none" type="button" popovertarget="sidebar" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <h1>Points</h1>
+      <a class="icon-btn icon-end" href="notifications.html" aria-label="Notifications, 3 unread"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 1.5 6.5 2.5 7.5h-17C4.5 15.5 6 14 6 9Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><span class="bell-badge" aria-hidden="true">3</span></a>
+    </header>
+    <main class="app-content page-width">
+      <div class="points row g-3 g-lg-4">
+        <section class="col-12 col-lg-6" id="my-points">
+          <nav class="segmented" aria-label="Jump to"><a class="seg tab-mine" href="#my-points">My points</a><a class="seg tab-board" href="#board">Board</a></nav>
+          <div class="cg-card mt-cg">
+            <h2>Balance</h2>
+            <p>120 pts · points are a game, not an official record</p>
+          </div>
+          <ul class="row-list mt-2">
+              <li class="row-item"><span>Added a resource</span><span class="row-value">+5</span></li>
+              <li class="row-item"><span>Daily login</span><span class="row-value">+1</span></li>
+          </ul>
+        </section>
+        <section class="col-12 col-lg-6" id="board" aria-label="Leaderboard">
+          <div class="board-switch section-label mt-0 d-flex flex-wrap align-items-center" role="radiogroup" aria-label="Board">
+            <span>Board ·&nbsp;</span>
+            <input type="radio" class="btn-check" name="board-scope" id="board-class" autocomplete="off" checked><label for="board-class">My class</label>
+            <span class="mx-1" aria-hidden="true">|</span>
+            <input type="radio" class="btn-check" name="board-scope" id="board-all" autocomplete="off"><label for="board-all">Everyone</label>
+            <span>&nbsp;(top 10)</span>
+          </div>
+          <ol class="row-list">
+              <li class="row-item"><span>1 [Name]</span><span class="row-value">340 pts</span></li>
+              <li class="row-item"><span>2 [Name]</span><span class="row-value">310 pts</span></li>
+              <li class="row-item is-me"><span>… Your rank</span><span class="row-value">120 pts</span></li>
+          </ol>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

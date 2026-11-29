@@ -1,0 +1,197 @@
+/* Campus Guide - styles for mark-absence.html (loaded after Bootstrap) */
+:root {
+  --cg-navy: #1e3a5f;
+  --cg-navy-dark: #162c49;
+  --cg-ink: #222222;
+  --cg-muted: #55585d;
+  --cg-card: #f2f3f7;
+  --cg-border: #8f9298;
+  --cg-line: #d3d3d3;
+  --cg-side: #f6f7f9;
+  --cg-session: #b9dfc8;
+  --cg-map: #e3e6ed;
+  --cg-error: #9b1c1c;
+  --cg-sidebar-width: 264px;
+  --cg-topbar-height: 56px;
+}
+
+/* ---------- Base ---------- */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #fff;
+  color: var(--cg-ink);
+  font-family: Arial, "Liberation Sans", Helvetica, sans-serif;
+  font-size: 15px;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+}
+h1, h2, h3 { color: var(--cg-ink); font-family: inherit; font-weight: 700; text-shadow: none; }
+a { color: var(--cg-navy); }
+a:hover { color: var(--cg-navy-dark); }
+:focus-visible { outline: 3px solid #4d8fe0; outline-offset: 2px; }
+.page-title { font-size: 1.625rem; margin-bottom: .75rem; }
+.muted { color: var(--cg-muted); font-size: .8125rem; }
+.section-label { color: var(--cg-muted); font-size: .8125rem; font-weight: 400; margin: .5rem 0 0; text-transform: uppercase; }
+.stack > * + * { margin-top: .75rem; }
+.stack > p { margin-bottom: 0; }
+.mt-cg { margin-top: .75rem; }
+.row.form-columns { --bs-gutter-y: .75rem; }
+
+/* ---------- Buttons ---------- */
+.btn-cg, .btn-cg-outline {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; min-height: 48px; padding: .625rem 1rem;
+  border: 1px solid var(--cg-navy); border-radius: 10px;
+  font-size: .9375rem; font-weight: 700; text-decoration: none; text-transform: none; text-shadow: none;
+}
+.btn-cg, .btn-cg:focus-visible { background: var(--cg-navy); color: #fff; }
+.btn-cg:hover, .btn-cg:active, .btn-cg:first-child:active { background: var(--cg-navy-dark); border-color: var(--cg-navy-dark); color: #fff; }
+.btn-cg-outline, .btn-cg-outline:focus-visible { background: #fff; color: var(--cg-navy); }
+.btn-cg-outline:hover, .btn-cg-outline:active, .btn-cg-outline:first-child:active { background: var(--cg-card); border-color: var(--cg-navy); color: var(--cg-navy); }
+/* Keep Bootstrap's own button states in the Campus Guide colours */
+.btn.btn-cg { --bs-btn-disabled-bg: var(--cg-navy); --bs-btn-disabled-border-color: var(--cg-navy); --bs-btn-disabled-color: #fff; }
+.btn.btn-cg:active { background: var(--cg-navy-dark); border-color: var(--cg-navy-dark); color: #fff; }
+.btn.btn-cg-outline:active { background: var(--cg-card); border-color: var(--cg-navy); color: var(--cg-navy); }
+.btn.btn-cg:disabled { background: var(--cg-navy); border-color: var(--cg-navy); color: #fff; }
+
+/* ---------- Forms ---------- */
+.form-control.cg-input, .form-select.cg-input {
+  min-height: 50px; padding-left: .9375rem;
+  border: 1px solid var(--cg-border); border-radius: 10px;
+  background-color: #fff; color: var(--cg-ink);
+  font-size: 1rem; /* 16px stops iOS from zooming in */
+  box-shadow: none;
+}
+textarea.form-control.cg-input { padding-top: .75rem; }
+.form-control.cg-input::placeholder { color: #62656a; opacity: 1; }
+.form-control.cg-input:focus, .form-select.cg-input:focus { border-color: var(--cg-navy); box-shadow: 0 0 0 .2rem rgba(30,58,95,.2); }
+.form-control.cg-input[readonly] { background-color: #f7f7f9; color: var(--cg-muted); }
+/* Validation messages appear only after the visitor has typed or pressed the submit button */
+.form-control.cg-input:user-invalid, .form-select.cg-input:user-invalid { border-color: var(--cg-error); }
+.field-error { display: none; color: var(--cg-error); font-size: .8125rem; margin: .375rem 0 0; }
+.cg-input:user-invalid ~ .field-error { display: block; }
+
+/* ---------- Row lists ---------- */
+.row-list { list-style: none; margin: 0; padding: 0; }
+.row-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  width: 100%; min-height: 56px; padding: .75rem 0;
+  background: none; color: var(--cg-ink);
+  border: 0; border-bottom: 1px solid var(--cg-line); border-radius: 0;
+  text-align: left; text-decoration: none; font-size: .9375rem;
+}
+a.row-item:hover, button.row-item:hover { color: var(--cg-navy); background: #fafbfc; }
+.row-item .row-value { color: var(--cg-muted); text-align: right; }
+.row-item.is-me { font-weight: 700; }
+
+/* ---------- Mark absence ---------- */
+.session-check { cursor: pointer; justify-content: flex-start; align-items: flex-start; gap: .625rem; }
+.session-check .form-check-input { flex: 0 0 auto; width: 1.125rem; height: 1.125rem; margin: .1rem 0 0; border-color: var(--cg-ink); }
+.session-check .form-check-input:checked { background-color: var(--cg-navy); border-color: var(--cg-navy); }
+.date-field > label { color: #62656a; padding-left: .9375rem; }
+.form-floating.date-field > .cg-input { height: 58px; min-height: 58px; }
+/* Nothing ticked: swap the button for a disabled one and explain why */
+.confirm-off, .none-selected { display: none; }
+#absence-form:not(:has(#session-list input:checked)) .confirm-on { display: none; }
+#absence-form:not(:has(#session-list input:checked)) .confirm-off { display: flex; }
+#absence-form:not(:has(#session-list input:checked)) .none-selected { display: block; }
+
+/* ---------- Bottom sheet (HTML popover) ---------- */
+.sheet {
+  position: fixed; inset: auto 0 0 0; margin: 0 auto; padding: 0;
+  width: 100%; max-width: 560px; height: fit-content; max-height: 92vh; max-height: 92dvh; overflow-y: auto;
+  background: #fff; color: var(--cg-ink);
+  border: 1px solid var(--cg-border); border-bottom: 0; border-radius: 16px 16px 0 0;
+}
+.sheet:popover-open { animation: sheet-in .25s ease; }
+.sheet::backdrop { background: rgba(0, 0, 0, .5); }
+.sheet-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem 1.125rem .25rem; }
+.sheet-header h2 { margin: 0; font-size: 1.125rem; }
+.sheet-body { padding: .75rem 1.125rem calc(1.125rem + env(safe-area-inset-bottom)); }
+@keyframes sheet-in { from { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { .sheet:popover-open { animation: none; } }
+
+/* ---------- Top bars ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 1020;
+  display: flex; align-items: center; gap: .625rem;
+  min-height: var(--cg-topbar-height); padding: 0 1.125rem;
+  padding-top: env(safe-area-inset-top);
+  background: #fff; border-bottom: 1px solid var(--cg-border);
+}
+.topbar h1, .topbar .topbar-title { flex: 1; min-width: 0; margin: 0; font-size: 1.125rem; font-weight: 700; line-height: 1.25; }
+.icon-btn {
+  position: relative; display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center;
+  width: 44px; height: 44px; padding: 0; background: none; border: 0; border-radius: 8px; color: var(--cg-ink); text-decoration: none;
+}
+.icon-btn:hover { background: var(--cg-card); color: var(--cg-ink); }
+.icon-start { margin-left: -.625rem; }
+.icon-end { margin-right: -.625rem; }
+.icon-btn svg { width: 24px; height: 24px; }
+.bell-badge {
+  position: absolute; top: 2px; right: 0;
+  min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px;
+  background: var(--cg-navy); color: #fff; font-size: .6875rem; line-height: 17px; text-align: center;
+}
+
+/* ---------- App shell + navigation ---------- */
+.app-main { min-width: 0; }
+.app-content { width: 100%; padding: 1.125rem 1.125rem calc(2rem + env(safe-area-inset-bottom)); }
+
+.sidebar-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.sidebar .brand { margin: 0; font-size: 1.125rem; font-weight: 700; }
+.nav-list { list-style: none; width: 100%; margin: 0; padding: 0; }
+.nav-list a {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  min-height: 44px; border-bottom: 1px solid var(--cg-line);
+  color: var(--cg-ink); font-size: .9375rem; text-decoration: none;
+}
+.nav-list a:hover { color: var(--cg-navy); }
+.nav-list a[aria-current="page"] { font-weight: 700; color: var(--cg-navy); }
+.nav-count { color: var(--cg-muted); }
+
+/* Phones and tablets: the menu is an HTML popover that slides in from the left */
+@media (max-width: 991.98px) {
+  .sidebar {
+    position: fixed; inset: 0 auto 0 0; margin: 0; padding: 0;
+    width: 100%; max-width: 100%; height: 100%; max-height: 100%;
+    background: #fff; color: var(--cg-ink); border: 0;
+  }
+  .sidebar:popover-open { display: flex; flex-direction: column; animation: drawer-in .25s ease; }
+  .sidebar::backdrop { background: rgba(0, 0, 0, .5); }
+  .sidebar-header { flex: 0 0 auto; min-height: 60px; padding: .5rem 1.125rem; border-bottom: 1px solid var(--cg-border); }
+  .sidebar-body { flex: 1; overflow-y: auto; padding: 1rem 1.125rem calc(1.5rem + env(safe-area-inset-bottom)); }
+  body:has(.sidebar:popover-open) { overflow: hidden; }
+}
+@media (min-width: 576px) and (max-width: 991.98px) {
+  .sidebar { width: 360px; }
+}
+@keyframes drawer-in { from { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) { .sidebar:popover-open { animation: none; } }
+
+/* Desktop: the same menu is a permanent sidebar */
+@media (min-width: 992px) {
+  .sidebar {
+    display: block; position: fixed; inset: 0 auto 0 0; z-index: 1030;
+    width: var(--cg-sidebar-width); height: 100%; max-height: 100%; margin: 0; padding: 0; overflow-y: auto;
+    background: var(--cg-side); color: var(--cg-ink); border: 0; border-right: 1px solid var(--cg-border);
+  }
+  .sidebar::backdrop { background: transparent; }
+  .sidebar-header { padding: 1.25rem 1.625rem .75rem; }
+  .sidebar .brand { color: var(--cg-navy); }
+  .sidebar-body { padding: .25rem .75rem 1.25rem; }
+  .nav-list li + li { margin-top: 2px; }
+  .nav-list a { min-height: 41px; padding: .5rem .875rem; border: 0; border-radius: 8px; }
+  .nav-list a:hover { background: #e9ebf0; }
+  .nav-list a[aria-current="page"], .nav-list a[aria-current="page"]:hover { background: var(--cg-navy); color: #fff; font-weight: 400; }
+  .nav-count { display: none; }
+  .app-main { margin-left: var(--cg-sidebar-width); }
+  .topbar { min-height: 57px; padding: 0 1.5rem; }
+  .app-content { padding: 1.5rem; }
+}
+
+/* ---------- Page width ---------- */
+.page-width { max-width: 760px; }
